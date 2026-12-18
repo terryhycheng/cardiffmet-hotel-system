@@ -1,0 +1,29 @@
+---
+config:
+    layout: dagre
+---
+usecase-beta
+    direction LR
+    actor Staff
+    actor Manager
+    systemBoundary "Cardiff Hotel System"
+        Auth("Sign in/Sign out")
+        CheckIn("Guest check in")
+        Checkout("Guest check out")
+        ViewRooms("View occupied rooms")
+        ManageBookings("Search, amend and delete bookings")
+        ManageCategories("Manage room categories and nightly fee")
+        ViewReports("View occupancy reports")
+
+    end
+    Staff --> Auth
+    Staff --> CheckIn
+    Staff --> Checkout
+    CheckIn <-- Manager
+    Checkout <-- Manager
+    Auth <-- Manager
+    ViewRooms <-- Manager
+    ManageBookings <-- Manager
+    ManageCategories <-- Manager
+    ViewReports <-- Manager
+

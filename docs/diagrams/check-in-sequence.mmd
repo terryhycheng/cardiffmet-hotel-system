@@ -1,0 +1,37 @@
+sequenceDiagram
+    actor SM as Staff
+    box Cardiffmet Hotel System
+    participant UI@{"type": "control"} as Console UI
+    participant HS@{"type": "control"} as Hotel System
+    participant BR@{"type": "control"} as Booking Repository
+    end
+    participant CSV@{"type": "database"} as CSV Database
+
+    SM ->> UI: Log in
+    UI ->> HS: call login()
+    HS ->> HS: check credentials with in-memory staff list
+    alt correct credentials
+    HS ->> HS: set current user
+    HS -->> UI: login succeeds
+    UI -->> SM: Show staff menu
+    else incorrect credentials
+    HS -->> UI: throw IllegalArgumentException
+    UI -->> SM: Show error message
+    end
+    SM ->> UI: Choose 'Check in'
+    UI -->> SM: Show check-in form
+    SM ->> UI: Enter guest details and room
+    UI ->> HS: call checkIn()
+    HS ->> HS: check information
+    alt correct information
+    HS ->> HS: update in-memory Bookings list
+    HS ->> BR: call save() with updated bookings
+    BR ->> CSV: update file
+    CSV -->> BR: CSV replaced successfully
+    BR -->> HS: save succeeds
+    HS -->> UI: check-in succeeds
+    UI -->> SM: show check-in information
+    else incorrect information
+    HS -->> UI: throw IllegalArgumentException
+    UI -->> SM: show error message
+    end

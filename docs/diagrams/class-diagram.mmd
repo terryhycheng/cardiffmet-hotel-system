@@ -1,0 +1,92 @@
+---
+config:
+    layout: dagre
+---
+classDiagram
+    class ConsoleUI {
+        - HotelSystem hotelSystem
+        + main(String[] args) void
+        - guestMenu() void
+        - managerMenu() void
+        - reportMenu() void
+    }
+    class HotelSystem {
+        - List~Booking~ bookings
+        - List~Staff~ staff
+        - List~RoomCategory~ roomCategories
+        - List~Room~ rooms
+        - Staff currentStaff
+        + login(String username, String password) void
+        + checkIn(Guest guest, String roomNo) void
+        + checkOut(String passportNo, String roomNo) void
+        + searchBookings(String keyword) List~Booking~
+        + updateBooking(Booking booking) void
+        + deleteBooking(String bookingId) void
+        + addRoomCategory(RoomCategory category) void
+        + updateRoomCategory(RoomCategory category) void
+        + showReports() void
+
+    }
+    class ReportGenerator {
+        + dailyOccupancy(String date) int
+        + weeklyOccupancy(String date) int
+        + monthlyOccupancy(String date) int
+        + mostBookedRooms(List~Room~ rooms) Room
+    }
+    class BookingRepository {
+        - Path filePath
+        + load() List~Booking~
+        + save(List~Booking~ bookings) void
+    }
+    class Booking {
+        - LocalDateTime checkIn
+        - LocalDateTime checkOut
+        - BigDecimal paymentAmount
+        + isActive() boolean
+        + calculateDuration() int
+        + checkOut(LocalDateTime time, BigDecimal nightlyPrice) void
+    }
+    class Staff {
+        - String username
+        + checkPassword(String input) boolean
+        + isManager() boolean
+    }
+    class PaymentStatus {
+        <<enumeration>>
+        PAID
+        UNPAID
+    }
+    class Guest {
+        - String name
+        - String passportNo
+        - String contactNo
+    }
+    class Room {
+        - String roomNo
+        + isOccupied(List~Booking~ bookings) boolean
+    }
+    class RoomCategory {
+        - String name
+        - BigDecimal nightlyPrice
+        + setNightlyPrice(BigDecimal price) void
+    }
+    class Role {
+        <<enumeration>>
+        STAFF
+        MANAGER
+    }
+
+ConsoleUI --> HotelSystem
+HotelSystem --> ReportGenerator
+HotelSystem --> BookingRepository
+Staff "0..*" --> "1" Role: has
+Booking "0..*" --> "1" Guest: belongs to
+Booking "0..*" --> "1" PaymentStatus: has
+Room "0..*" --> "1" RoomCategory: belongs to
+HotelSystem "1" --> "0..1" Staff: has
+HotelSystem "1" --> "0..*" Booking: manages
+ReportGenerator ..> Room: analyses
+BookingRepository ..> Booking: persists
+Booking "0..*" --> "1" Room: reserves
+Room ..> Booking: check occupancy
+

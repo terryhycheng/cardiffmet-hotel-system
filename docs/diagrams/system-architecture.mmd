@@ -1,0 +1,29 @@
+---
+config:
+    layout: dagre
+---
+flowchart LR
+    subgraph View
+        UI["`**Console UI**
+        *Entry point, flow control*`"]
+    end
+    subgraph Controller
+        HotelSystem["`**Hotel System**
+        *Provides services for console*`"]
+    end
+    subgraph Services
+        BookingRepository["`**Booking Repository**
+        *CSV parsing and writes*`"]
+        ReportGenerator["`**Report Generator**
+        *Occupancy calculation, report formatter*`"]
+        DataClasses["`**Other Data Classes**
+        *Contains data related methods*`"]
+    end
+    subgraph Storage
+        DB[(Local CSV File)]
+    end
+    UI --> HotelSystem
+    HotelSystem --> BookingRepository
+    HotelSystem --> ReportGenerator
+    BookingRepository --> DB
+    HotelSystem --> DataClasses

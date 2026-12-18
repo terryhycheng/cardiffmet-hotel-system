@@ -1,0 +1,19 @@
+flowchart LR
+    Login["`**Login**`"]
+    ValidCredentials{"Valid credentials?"}
+    PickFromMenu["`**Pick 'Check-in' from menu**`"]
+    AuthError["`**Show authentication error message**`"]
+    A["`**Enter guest details and room**`"]
+    B{"Details valid and room free?"}
+    C["`**Show validation error**
+    Return to menu without a change`"]
+    D["`**Prepare unpaid booking**`"]
+    E{"Save succeeds?"}
+    F["`**Show error**`"]
+    G["`**Confirm**
+    room updated to occupied`"]
+
+    Login --> ValidCredentials -- Yes --> PickFromMenu --> A --> B -- Yes--> D --> E -- Yes --> G
+    ValidCredentials -- No --> AuthError
+    B -- No --> C
+    E -- No --> F

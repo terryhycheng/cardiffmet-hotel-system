@@ -1,0 +1,18 @@
+---
+config:
+    layout: dagre
+---
+flowchart LR
+    Login --> ValidCredentials{Valid credentials}
+    ValidCredentials -->|Yes| PickFromMenu[Pick 'Update booking' from menu]
+    ValidCredentials -->|No| AuthError[Show authenication error message]
+    PickFromMenu --> EnterDetails[Enter new update booking info]
+    EnterDetails --> IsCorrectDetails{Valid details?}
+    IsCorrectDetails --> |Yes| UpdateDB[Upate Database]
+    IsCorrectDetails --> |No| Reject[Show validation error message]
+    UpdateDB --> IsSave{suceed saving?}
+    IsSave --> |Yes| ShowSuccessMessage[Show success message]
+    IsSave --> |No| ShowDBError[Show internal server error]
+
+
+
