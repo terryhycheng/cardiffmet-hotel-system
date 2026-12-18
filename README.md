@@ -29,7 +29,7 @@ Install JDK 26 and Apache Maven, then run the following from the project root to
 mvn test
 ```
 
-This repository currently contains the design diagrams and Maven configuration. There are no Java sources or tests yet, so there is no application to launch.
+The [Java source files](src/main/java/com/terryhycheng/hotel/) are a scaffold for the class diagram. The methods are still unimplemented, so there is no working application to launch yet.
 
 ## Diagrams
 
